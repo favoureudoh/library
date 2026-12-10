@@ -1,0 +1,72 @@
+*{
+   box-sizing: border-box;
+}
+
+
+body{
+    font-family: Arial;
+    margin: 0;
+    height: 100%;
+}
+
+.main{
+    display: grid;
+    grid-template-rows: 20% 80%;
+    height: 100vh;
+}
+
+.header{
+    background-color: darkcyan;
+    color: white;
+    border-bottom: 2px solid gainsboro;
+    display: grid;
+    place-items: center;
+}
+
+h1{
+    text-align: center;
+    font-size: 48px;
+}
+
+.content {
+    background-color: cyan;
+    overflow-y: auto;
+}
+
+#new-book-btn {
+    padding: 12px 20px;
+    margin: 20px;
+    cursor: pointer;
+}
+
+#book-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.book-card {
+    background-color: white;
+    border: 1px solid gainsboro;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.book-card button {
+    padding: 8px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+#book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
