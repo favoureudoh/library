@@ -1,18 +1,18 @@
 const myLibrary = [];
 
-// Book constructor
-function Book(title, author, numOfPages, checkIfRead) {
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.numOfPages = numOfPages;
-    this.checkIfRead = checkIfRead;
-}
+class Book {
+    constructor(title, author, numOfPages, checkIfRead) {
+        this.id = crypto.randomUUID();
+        this.title = title;
+        this.author = author;
+        this.numOfPages = numOfPages;
+        this.checkIfRead = checkIfRead;
+    }
 
-// Change a book's read status
-Book.prototype.toggleReadStatus = function() {
-    this.checkIfRead = !this.checkIfRead;
-};
+    toggleReadStatus() {
+        this.checkIfRead = !this.checkIfRead;
+    }
+}
 
 // Add a new book to the library
 function addBookToLibrary(title, author, numOfPages, checkIfRead) {
@@ -25,7 +25,6 @@ addBookToLibrary("Things Fall Apart", "Chinua Achebe", 209, true);
 addBookToLibrary("Sweet Sixteen", "Bolaji Adebayo", 118, false);
 addBookToLibrary("Purple Hibiscus", "Chimamanda Adichie", 307, true);
 
-
 // Display all books on the page
 function displayBooks() {
     const bookContainer = document.querySelector("#book-container");
@@ -34,7 +33,7 @@ function displayBooks() {
     bookContainer.innerHTML = "";
 
     // Loop through the library array
-    myLibrary.forEach(function(book) {
+    myLibrary.forEach(function (book) {
         const bookCard = document.createElement("div");
         bookCard.classList.add("book-card");
 
@@ -60,10 +59,10 @@ function displayBooks() {
         const removeButton = document.createElement("button");
         removeButton.textContent = "Remove";
 
-        removeButton.addEventListener("click", function() {
+        removeButton.addEventListener("click", function () {
             const bookId = bookCard.dataset.id;
 
-            const bookIndex = myLibrary.findIndex(function(item) {
+            const bookIndex = myLibrary.findIndex(function (item) {
                 return item.id === bookId;
             });
 
@@ -80,7 +79,7 @@ function displayBooks() {
         const toggleButton = document.createElement("button");
         toggleButton.textContent = "Change Read Status";
 
-        toggleButton.addEventListener("click", function() {
+        toggleButton.addEventListener("click", function () {
             book.toggleReadStatus();
             displayBooks();
         });
@@ -92,27 +91,25 @@ function displayBooks() {
     });
 }
 
-
 // Select the dialog elements
 const newBookBtn = document.querySelector("#new-book-btn");
 const bookDialog = document.querySelector("#book-dialog");
 const closeDialog = document.querySelector("#close-dialog");
 
 // Open the form
-newBookBtn.addEventListener("click", function() {
+newBookBtn.addEventListener("click", function () {
     bookDialog.showModal();
 });
 
 // Close the form
-closeDialog.addEventListener("click", function() {
+closeDialog.addEventListener("click", function () {
     bookDialog.close();
 });
-
 
 // Handle form submission
 const bookForm = document.querySelector("#book-form");
 
-bookForm.addEventListener("submit", function(event) {
+bookForm.addEventListener("submit", function (event) {
     // Prevent the page from refreshing
     event.preventDefault();
 
@@ -132,7 +129,6 @@ bookForm.addEventListener("submit", function(event) {
     bookForm.reset();
     bookDialog.close();
 });
-
 
 // Display the sample books when the page loads
 displayBooks();
